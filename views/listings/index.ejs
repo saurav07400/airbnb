@@ -1,42 +1,232 @@
-<% layout("layouts/boilerplate") %>
+<% layout("layouts/boilerplate") %> 
+<style> 
+    #filters{ 
+        display: flex; 
+        flex-wrap: nowrap; 
+        align-items: center; 
+        position: relative; 
+        width: 100%;
+    } 
+
+    .filter-wrapper {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        white-space: nowrap;
+        flex-grow: 1;
+        align-items: center;
+    }
+
+    /* Hide scrollbar configuration blocks */
+    .filter-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .filter-wrapper {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .filter{ 
+        text-align: center; 
+        margin-right: 2rem; 
+        margin-top: 2rem; 
+        opacity: 0.7; 
+        flex: 0 0 auto; 
+    } 
+    .filter:hover{ 
+        opacity: 1; 
+        cursor: pointer; 
+    } 
+    .filter p{ 
+        font-size: 0.8rem; 
+    } 
+    .tax-info{ 
+        display: none; 
+    } 
+    .tax-toggle{ 
+        border: 1px solid black; 
+        border-radius: 1rem; 
+        height: 2.5rem; 
+        padding: 1rem; 
+        margin-top:1.5rem ;
+        margin-left: 3rem; 
+        display: flex; 
+        align-items: center; 
+        flex-shrink: 0; 
+    } 
+
+    /* Structural styling metrics for scrolling interaction boundaries */
+    .scroll-btn {
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        width: 2.2rem;
+        height: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-top: 1.5rem;
+    }
+    #left-arrow { margin-right: 0.5rem; display: none; }
+    #right-arrow { margin-left: 0.5rem; }
+</style> 
+
+<%= success%> 
+<div id="filters"> 
+  <button class="scroll-btn" id="left-arrow"><i class="fa-solid fa-chevron-left"></i></button>
+
+  <div class="filter-wrapper" id="filterWrapper">
+    <div class="filter" > 
+      <div><i class="fa-solid fa-fire"></i></div> 
+      <p>Trending</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-bed"></i></div> 
+      <p>Rooms</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-mountain-city"></i></div> 
+      <p>Iconic cities</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-mountain"></i></div> 
+      <p>Mountains</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-house"></i></div> 
+      <p>Castle</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-person-swimming"></i></div> 
+      <p>Pool</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-campground"></i></div> 
+      <p>Camping</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-cow"></i></div> 
+      <p>Farms</p> 
+    </div> 
+    <div class="filter" > 
+      <div><i class="fa-solid fa-snowman"></i></div> 
+      <p>Arctic</p> 
+    </div> 
+    <div class="filter"> 
+      <div><i class="fa-solid fa-water"></i></div> 
+      <p>Waterfalls</p> 
+    </div> 
+    <div class="filter"> 
+      <div><i class="fa-solid fa-landmark-dome"></i></div> 
+      <p>Dome</p> 
+    </div> 
+    <div class="filter"> 
+      <div><i class="fa-solid fa-house"></i></div> 
+      <p>Palace</p> 
+    </div> 
+    
+    <!-- Added Related Icons Below -->
+    <div class="filter"> 
+      <div><i class="fa-solid fa-campground"></i></div> 
+      <p>Cabins</p> 
+    </div>
+    <div class="filter"> 
+      <div><i class="fa-solid fa-umbrella-beach"></i></div> 
+      <p>Beachfront</p> 
+    </div>
+   
+    <div class="filter"> 
+      <div><i class="fa-solid fa-tree"></i></div> 
+      <p>Tropical</p> 
+    </div>
+    <div class="filter"> 
+      <div><i class="fa-solid fa-earth-oceania"></i></div> 
+      <p>Islands</p> 
+    </div>
+    <div class="filter"> 
+      <div><i class="fa-solid fa-ship"></i></div> 
+      <p>Lakefront</p> 
+    </div>
+  </div>
+
+  <button class="scroll-btn" id="right-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+
+  <div class="tax-toggle"> 
+    <div class="form-check-reverse form-switch"> 
+      <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault"> 
+      <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label> 
+    </div> 
+  </div> 
+</div> 
+<br> 
 
 <body>
-    <h3>All Listings</h3>
-    <!-- <form method="GET" action="/listings/new">
-        <button>Create New Listing</button>
-    </form> -->
-    <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 ">
-    <% for(let listing of allListings){ %>
-        <a href="/listings/<%=listing._id%>" class="listing-link">
-            <div class="card col" >
-                <img 
-                    src="<%=listing.image.url%>" 
-                    class="card-img-top" 
-                    alt="listing_image" 
-                    style=" height: 20rem"
-                >
-                <div class="card-img-overlay"></div>
-                <div class="card-body">
-                    <p class="card-text">
-                        <b><%=listing.title%></b> <br>
-                        &#8377;<%=listing.price.toLocaleString("en-IN")%>
-                    </p>
-                </div>
-            </div>
-        </a>
-    
-    <% }%>
-    </div>
-    
+  <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 mt-3">
+    <% for (let listing of allListings) { %>
 
-    <!-- <ul>
-        <% for(let listing of allListings){ %>
-            <li> <a href="/listings/<%=listing._id%>"><%=listing.title%></a></li>
-       <% }%>
-    </ul> -->
+      <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card col">
+          <img
+            src="<%= listing.image.url %>"
+            class="card-img-top"
+            alt="listing_image"
+            style="height: 20rem"
+          />
 
-    <!-- <script>
-       const del = <%= JSON.stringify(typeof deleted !== 'undefined' && deleted === true) %>;
-       if(del) alert("deleted")
-    </script> -->
+          <div class="card-img-overlay"></div>
+
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b>
+              <br />
+
+              ₹<%= listing.price.toLocaleString("en-IN") %>
+              <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
+            </p>
+          </div>
+        </div>
+      </a>
+
+    <% } %>
+  </div>
 </body>
+
+<script> 
+    let taxSwitch=document.getElementById("flexSwitchCheckDefault"); 
+    taxSwitch.addEventListener("click",()=>{ 
+    let taxInfo=document.getElementsByClassName("tax-info"); 
+        for(info of taxInfo){ 
+            if(info.style.display!="inline"){ 
+                info.style.display="inline"; 
+            }else{ 
+                info.style.display="none"; 
+            } 
+        } 
+    }) 
+
+    // Dynamic Navigation Arrow Scroll Tracking Parameters
+    const wrapper = document.getElementById("filterWrapper");
+    const leftArrow = document.getElementById("left-arrow");
+    const rightArrow = document.getElementById("right-arrow");
+
+    function manageArrows() {
+        let maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
+        leftArrow.style.display = wrapper.scrollLeft > 5 ? "flex" : "none";
+        rightArrow.style.display = wrapper.scrollLeft < maxScroll - 5 ? "flex" : "none";
+    }
+
+    rightArrow.addEventListener("click", () => {
+        wrapper.scrollLeft += 240; // Adjusted step distance slightly higher to compensate for extra items
+    });
+
+    leftArrow.addEventListener("click", () => {
+        wrapper.scrollLeft -= 240;
+    });
+
+    wrapper.addEventListener("scroll", manageArrows);
+    window.addEventListener("resize", manageArrows);
+    setTimeout(manageArrows, 200); 
+</script>

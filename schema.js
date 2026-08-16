@@ -5,9 +5,13 @@ module.exports.listingSchema = Joi.object({
     title: Joi.string().required(),
     description: Joi.string().required(),
     location: Joi.string().required(),
-    country: Joi.string().required(),
+    country: Joi.string(),
     price: Joi.number().required().min(0),
-    image: Joi.string().allow("",null),
+    //image: Joi.string().allow("",null).optional(),
+    image: Joi.object({
+      filename: Joi.string().default("listingimage"),
+      url: Joi.string().uri().allow("", null),
+    }).optional(),
   }).required(),
 });
 
